@@ -18,6 +18,7 @@ Static facade. See [`architecture.md`](architecture.md).
 public const string CharacterTypeId = "character";
 public const string AbilityLibraryTypeId = "ability-library";
 public const string EncounterTypeId = "encounter";
+public const string AdventureTypeId = "adventure";
 
 public static ProjectSession CurrentSession { get; set; }
 public static EditorSelection Selection { get; }
@@ -55,6 +56,11 @@ public static void RegisterMenuItem(string menuName, string label, Action onClic
 
 `EncounterTypeId` is the many-projects Encounter type. See
 [Encounter editor-design](../../LokrLab/docs/encounter/editor-design.md).
+
+`AdventureTypeId` is the many-projects Adventure type
+(`LokrLab/Adventure/`, registered by `AdventureProjectType.Register()`).
+See [adventure-creator.md](../../docs/roadmaps/started/adventure-creator.md)
+Phase 2 (locked design) and Phase 3 (this registration).
 
 `RegisterProjectType` replaces any existing type with the same id.
 `RegisterMenu` is idempotent (existing menus keep their items).

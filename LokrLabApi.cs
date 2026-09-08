@@ -24,6 +24,12 @@ namespace LokrLabApi
 		/// <summary>Stable id for the Encounter project type.</summary>
 		public const string EncounterTypeId = "encounter";
 
+		/// <summary>Stable id for the Adventure project type.</summary>
+		public const string AdventureTypeId = "adventure";
+
+		/// <summary>Stable id for the Atlas project type (atlas-creator.md Phase 3).</summary>
+		public const string AtlasTypeId = "atlas";
+
 		/// <summary>The currently open project, or null when the Project Browser is showing.</summary>
 		public static ProjectSession CurrentSession { get; set; }
 

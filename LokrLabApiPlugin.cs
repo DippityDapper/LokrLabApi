@@ -17,7 +17,7 @@ namespace LokrLabApi
 		/// <summary>This plugin's display name.</summary>
 		public const string Name = "LoKR Lab API";
 		/// <summary>This plugin's version string.</summary>
-		public const string Version = "1.5.3";
+		public const string Version = "1.5.4";
 
 		/// <summary>This plugin's shared BepInEx log source, set once in Awake().</summary>
 		internal static ManualLogSource Log;
