@@ -6,8 +6,11 @@ namespace LokrLabApi
 	/// <summary>One top-level menu (File / Edit / View / Help) on the shell menu bar.</summary>
 	public sealed class MenuRegistration
 	{
-		/// <summary>Menu name shown on the bar.</summary>
+		/// <summary>Stable menu identity -- what <see cref="LokrLabApi.RegisterMenuItem"/> callers pass as <c>menuName</c> to add into this menu. Never localized: other project types' own <c>RegisterMenu("File", ...)</c> calls match against this, not against whatever is actually on screen.</summary>
 		public string Name { get; }
+
+		/// <summary>Text actually shown on the menu bar button -- defaults to <see cref="Name"/> when no caller ever supplied one. See docs/roadmaps/started/lab-ui-localization.md: the shell's own bootstrap registration is the only call site expected to pass a localized value, since it wins the once-only registration (RegisterMenu is a no-op for a name already registered) before any project type's own same-named call runs.</summary>
+		public string DisplayName { get; }
 
 		/// <summary>Lower values appear first.</summary>
 		public int Priority { get; }
@@ -18,10 +21,11 @@ namespace LokrLabApi
 		private readonly List<MenuItemRegistration> items = new List<MenuItemRegistration>();
 
 		/// <summary>Creates a menu registration.</summary>
-		internal MenuRegistration(string name, int priority)
+		internal MenuRegistration(string name, int priority, string displayName = null)
 		{
 			Name = name;
 			Priority = priority;
+			DisplayName = string.IsNullOrEmpty(displayName) ? name : displayName;
 		}
 
 		/// <summary>Adds or replaces an item with the same label.</summary>

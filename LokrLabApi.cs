@@ -174,8 +174,8 @@ namespace LokrLabApi
 			ScreenShown?.Invoke(name);
 		}
 
-		/// <summary>Registers a top-level menu on the shell menu bar. Existing menus of the same name are left in place (items stay).</summary>
-		public static void RegisterMenu(string name, int priority = 0)
+		/// <summary>Registers a top-level menu on the shell menu bar. Existing menus of the same name are left in place (items stay, including whichever DisplayName that first registration set) -- pass displayName from whichever call site is expected to run first (the shell's own bootstrap registration; see MenuRegistration.DisplayName).</summary>
+		public static void RegisterMenu(string name, int priority = 0, string displayName = null)
 		{
 			if (string.IsNullOrEmpty(name))
 			{
@@ -185,7 +185,7 @@ namespace LokrLabApi
 			{
 				return;
 			}
-			menus.Add(new MenuRegistration(name, priority));
+			menus.Add(new MenuRegistration(name, priority, displayName));
 		}
 
 		/// <summary>Registers an item into a menu, creating the menu if needed. <paramref name="isEnabled"/> greys the item; <paramref name="isVisible"/> omits it from the dropdown.</summary>
